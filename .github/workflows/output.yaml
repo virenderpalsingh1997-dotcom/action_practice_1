@@ -1,0 +1,10 @@
+name: Output Event Details on "issues"
+on:
+  issues:
+    types: [opened, edited, closed]
+jobs:
+  output:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Output Issue Event Details
+        run: echo "${{ toJson(github.event) }}"
